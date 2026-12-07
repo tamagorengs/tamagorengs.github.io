@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The RCE Every Scanner Said Wasn&#39;t There | tamago</title>
+  <meta name="generator" content="Hexo 8.1.1">
+  <meta name="description" content="No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner report said everything was fine. It was not. The gateway was still ex">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The RCE Every Scanner Said Wasn&#39;t There">
+<meta property="og:url" content="https://blog.tamago.wtf/2026/09/05/The-RCE-Every-Scanner-Said-Wasnt-There/index.html">
+<meta property="og:site_name" content="tamago">
+<meta property="og:description" content="No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner report said everything was fine. It was not. The gateway was still ex">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-09-05T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T04:49:53.375Z">
+<meta property="article:author" content="tamagorengs">
+<meta property="article:tag" content="CVE-2022-22947">
+<meta property="article:tag" content="Spring Cloud Gateway">
+<meta property="article:tag" content="nuclei">
+<meta property="article:tag" content="redteam">
+<meta property="article:tag" content="scanner">
+<meta name="twitter:card" content="summary">
+  <link rel="icon" href="/img/favicon.jpg">
+  <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Atom feed">
+  <link rel="alternate" type="application/rss+xml" href="/rss2.xml" title="RSS feed">
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="brand" href="/">tamago<span>.wtf</span></a><nav aria-label="Main navigation"><a href="/archives/">archive</a><a href="/categories/">categories</a><a href="/about/">about</a><a href="/atom.xml">rss</a></nav></header>
+<main id="content"><article>
+  <header class="article-header">
+    <a class="back" href="/">← All posts</a>
+    <div class="meta">
+      <time datetime="2026-09-05">2026-09-05</time>
+       / <a href="/categories/Research/">Research</a> / <a href="/categories/Research/Lessons/">Lessons</a>
+    </div>
+    <h1>The RCE Every Scanner Said Wasn&#39;t There</h1>
+  </header>
+
+  
+
+  
+  
+    <details class="toc">
+      <summary>Contents</summary>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#How-the-scanner-missed-it"><span class="toc-text">How the scanner missed it</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-The-application-was-not-where-the-template-expected-it-to-be"><span class="toc-text">1. The application was not where the template expected it to be</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Custom-middleware-changed-the-result"><span class="toc-text">2. Custom middleware changed the result</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Production-and-staging-behaved-differently"><span class="toc-text">3. Production and staging behaved differently</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#How-we-found-it"><span class="toc-text">How we found it</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-lesson"><span class="toc-text">The lesson</span></a></li></ol>
+    </details>
+  
+
+  <div class="article-content"><p>No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner report said everything was fine. It was not.</p>
+<p>The gateway was still exposed to CVE-2022-22947, an unauthenticated remote command execution issue. In this environment, the affected service process was running as root. One harmless identity check was enough to prove impact. Then we removed the test changes and made sure the route table was back to its original state.</p>
+<p>This is not a how-to for exploiting someone else’s server. I am leaving out the requests, payloads, and client details on purpose. What matters is how the issue was missed in the first place.</p>
+<h2 id="How-the-scanner-missed-it"><a href="#How-the-scanner-missed-it" class="headerlink" title="How the scanner missed it"></a>How the scanner missed it</h2><p>There were three reasons, and none of them were especially exotic. They were just the kind of deployment details a generic template cannot reliably predict.</p>
+<h3 id="1-The-application-was-not-where-the-template-expected-it-to-be"><a href="#1-The-application-was-not-where-the-template-expected-it-to-be" class="headerlink" title="1. The application was not where the template expected it to be"></a>1. The application was not where the template expected it to be</h3><p>The template expected management endpoints at the web root. This gateway sat behind a reverse proxy that rewrote part of the path, so the template never reached the component it was trying to test. Its requests landed on the application’s fallback page instead.</p>
+<p>From the scanner’s point of view, that looked clean. In reality, it had failed before the real test even began.</p>
+<h3 id="2-Custom-middleware-changed-the-result"><a href="#2-Custom-middleware-changed-the-result" class="headerlink" title="2. Custom middleware changed the result"></a>2. Custom middleware changed the result</h3><p>Even once we understood the correct application path, a custom global token filter changed what could be reached without authentication. The scanner’s normal verification flow did not account for that behavior, so it saw a blocked response and concluded the target was not vulnerable.</p>
+<p>That is an easy false negative to trust because it looks exactly like a safe result. The template did not know the deployment. It only knew the default shape of the product.</p>
+<h3 id="3-Production-and-staging-behaved-differently"><a href="#3-Production-and-staging-behaved-differently" class="headerlink" title="3. Production and staging behaved differently"></a>3. Production and staging behaved differently</h3><p>The most interesting part was that production and staging had the same vulnerable component and the same overly permissive management configuration. But their runtime behavior was not identical.</p>
+<p>In production, a reload behavior prevented the test from becoming reachable. In staging, it did not. A scanner could reasonably report one environment as clean and the other as critical, even though neither environment was actually protected by a proper patch.</p>
+<p>That distinction matters. Something that happens to interrupt an exploit path is not the same thing as fixing the underlying issue.</p>
+<h2 id="How-we-found-it"><a href="#How-we-found-it" class="headerlink" title="How we found it"></a>How we found it</h2><p>The host did not appear in our certificate searches or asset inventory. It came up during manual, authorized reconnaissance. That part still sticks with me. The most exposed system in the engagement was invisible to every automated surface we had run.</p>
+<p>From there, the work was less about scanning and more about reading. The gateway’s exposed configuration told us how its request handling had been customized. Once we understood those rules, the scanner result stopped making sense as a final answer.</p>
+<p>We validated the finding with the smallest possible proof, recorded the evidence, removed the test artifacts, and checked that the environment matched its baseline again.</p>
+<h2 id="The-lesson"><a href="#The-lesson" class="headerlink" title="The lesson"></a>The lesson</h2><p>The lesson was not that scanners are useless. They are useful, and they save a huge amount of time. But they are a coverage floor, not a verdict.</p>
+<p>Templates match known signatures. Real deployments add reverse proxies, custom middleware, path rewrites, and small differences between environments. Those details can break detection just as easily as they can break an exploit.</p>
+<p>When a scanner says a target is clean, treat that as a hypothesis worth checking. Read the configuration. Understand the request path. Ask what the deployment changed from the vendor default.</p>
+<p>That mindset found this issue. It is also the part I want to carry into the next engagement.</p>
+<p>1% better everyday.</p>
+</div>
+  
+    <div class="tags" aria-label="Tags"><a href="/tags/nuclei/">#nuclei</a> <a href="/tags/scanner/">#scanner</a> <a href="/tags/CVE-2022-22947/">#CVE-2022-22947</a> <a href="/tags/Spring-Cloud-Gateway/">#Spring Cloud Gateway</a> <a href="/tags/redteam/">#redteam</a> </div>
+  
+  <nav class="article-end" aria-label="Article navigation"><a href="/">← All posts</a><a href="/archives/">Browse archive →</a></nav>
+</article>
+</main>
+<footer class="site-footer"><a target="_blank" rel="noopener" href="https://aizzat.my">aizzat.my</a><a target="_blank" rel="noopener" href="https://github.com/tamagorengs">github</a><a href="/atom.xml">rss</a></footer>
+</body>
+</html>
