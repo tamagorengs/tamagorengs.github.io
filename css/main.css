@@ -214,3 +214,18 @@ html:has(.code-viewer[open]) { overflow: hidden; }
   .article-toc a.toc-link[aria-current] { color: var(--accent); border-color: currentColor; }
   .article-toc a:focus-visible { outline-offset: -2px; }
 }
+
+.article-content mark {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: inherit;
+  padding-inline: .12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.article-content blockquote {
+  color: var(--fg);
+  padding-block: 0;
+}
+.article-content blockquote > :first-child { margin-top: 0; }
+.article-content blockquote > :last-child { margin-bottom: 0; }
+.article-content blockquote + hr { margin-block: 1.75rem; }

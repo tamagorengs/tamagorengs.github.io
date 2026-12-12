@@ -10,7 +10,7 @@
   <link href="https://blog.tamago.wtf/atom.xml" rel="self"/>
   <rights>All rights reserved 2026, tamagorengs</rights>
   <title>tamago</title>
-  <updated>2026-12-12T14:27:01.681Z</updated>
+  <updated>2026-12-12T15:24:32.481Z</updated>
   <entry>
     <author>
       <name>tamagorengs</name>
@@ -23,11 +23,10 @@
     <link href="https://blog.tamago.wtf/2026/12/12/I-Got-Lucky/"/>
     <published>2026-12-12T14:27:01.000Z</published>
     <summary>
-      <![CDATA[<p>I’ve been hunting bugs for about two months now. A few people have told me I’m lucky I got invited to a private program.</p>
-<p>Yeah, I]]>
+      <![CDATA[<p>I’ve been <a href="https://yeswehack.com/hunters/tamagorengs">hunting bugs</a> for about two months now. A few people have told me I’m]]>
     </summary>
     <title>I Got Lucky</title>
-    <updated>2026-12-12T14:27:01.681Z</updated>
+    <updated>2026-12-12T15:24:32.481Z</updated>
   </entry>
   <entry>
     <author>
@@ -47,7 +46,7 @@
       <![CDATA[<p>No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner]]>
     </summary>
     <title>The RCE Every Scanner Said Wasn't There</title>
-    <updated>2026-12-12T14:27:01.685Z</updated>
+    <updated>2026-12-12T15:24:32.484Z</updated>
   </entry>
   <entry>
     <author>
@@ -67,7 +66,7 @@
       <![CDATA[<p>I finally landed my first CVE. No fancy memory-corruption 0-day, no clever exploit chain. Just a plain old path traversal in Frappe LMS]]>
     </summary>
     <title>My First CVE: A Path Traversal in Frappe LMS (CVE-2026-54343)</title>
-    <updated>2026-12-12T14:27:01.676Z</updated>
+    <updated>2026-12-12T15:24:32.474Z</updated>
   </entry>
   <entry>
     <author>
@@ -88,7 +87,7 @@
 <li><strong>Burnout is a goal you chose.</strong> You]]>
     </summary>
     <title>What The Courage to Be Disliked Taught Me About Pentesting</title>
-    <updated>2026-12-12T14:27:01.685Z</updated>
+    <updated>2026-12-12T15:24:32.484Z</updated>
   </entry>
   <entry>
     <author>
@@ -106,7 +105,7 @@
       <![CDATA[<p><strong>I once spent 20 minutes on a red team engagement searching for a Mimikatz command I had definitely written down]]>
     </summary>
     <title>Obsidian for Hackers: How I Organize My Security Brain</title>
-    <updated>2026-12-12T14:27:01.684Z</updated>
+    <updated>2026-12-12T15:24:32.483Z</updated>
   </entry>
   <entry>
     <author>
@@ -126,7 +125,7 @@
 <p>Easy Linux box to open the season —]]>
     </summary>
     <title>HTB - Facts Writeup</title>
-    <updated>2026-12-12T14:27:01.681Z</updated>
+    <updated>2026-12-12T15:24:32.480Z</updated>
   </entry>
   <entry>
     <author>
@@ -145,7 +144,7 @@
       <![CDATA[<p>If you’re into wireless pentesting or ethical hacking, the Alfa AWUS036ACH is a go-to Wi-Fi adapter. It consistently ranks in the top 5]]>
     </summary>
     <title>Setup Alfa AWUS036ACH Wi-Fi Adapter on Kali Linux</title>
-    <updated>2026-12-12T14:27:01.684Z</updated>
+    <updated>2026-12-12T15:24:32.483Z</updated>
   </entry>
   <entry>
     <author>
@@ -166,7 +165,7 @@
       <![CDATA[<p>Flutter apps are notoriously difficult to intercept—they ignore system proxies and use BoringSSL with custom certificate pinning. This]]>
     </summary>
     <title>Intercepting Flutter Traffic on Mobile Applications</title>
-    <updated>2026-12-12T14:27:01.683Z</updated>
+    <updated>2026-12-12T15:24:32.482Z</updated>
   </entry>
   <entry>
     <author>
@@ -184,7 +183,7 @@
       <![CDATA[<p>Blue is a straightforward Windows box on HackTheBox, rated easy, that demonstrates the dangers of unpatched systems. We start with an]]>
     </summary>
     <title>HTB Blue Writeup</title>
-    <updated>2026-12-12T14:27:01.678Z</updated>
+    <updated>2026-12-12T15:24:32.477Z</updated>
   </entry>
   <entry>
     <author>
@@ -203,7 +202,7 @@
 <p>Hi, I’m]]>
     </summary>
     <title>Hello World: Why Tamago Security?</title>
-    <updated>2026-12-12T14:27:01.681Z</updated>
+    <updated>2026-12-12T15:24:32.480Z</updated>
   </entry>
   <entry>
     <author>
@@ -220,6 +219,6 @@
 <p>I’m currently working on some HackTheBox writeups that will be published as soon as the machines]]>
     </summary>
     <title>Welcome to Tamago Security</title>
-    <updated>2026-12-12T14:27:01.685Z</updated>
+    <updated>2026-12-12T15:24:32.484Z</updated>
   </entry>
 </feed>
