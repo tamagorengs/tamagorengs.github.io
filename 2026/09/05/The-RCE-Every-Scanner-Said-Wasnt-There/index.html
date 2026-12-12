@@ -13,7 +13,7 @@
 <meta property="og:description" content="No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner report said everything was fine. It was not. The gateway was still ex">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-09-05T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-07T04:49:53.375Z">
+<meta property="article:modified_time" content="2026-12-12T14:04:00.000Z">
 <meta property="article:author" content="tamagorengs">
 <meta property="article:tag" content="CVE-2022-22947">
 <meta property="article:tag" content="Spring Cloud Gateway">
@@ -29,13 +29,25 @@
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="site-header"><a class="brand" href="/">tamago’s <span>notebook</span></a><nav aria-label="Main navigation"><a href="/archives/">archive</a><a href="/categories/">categories</a><a href="/about/">about</a><a href="/atom.xml">rss</a></nav></header>
+<header class="site-header"><a class="brand" href="/">
+  <svg aria-hidden="true" width="26" height="30" viewBox="0 0 26 30" fill="none">
+    <path d="M15 2C9 1 2 12 2 18s5 10 11 10 11-4 11-11C24 11 21 3 15 2Z" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="18" r="5.2" fill="var(--accent)"/>
+  </svg>
+  <span>tamago’s <span class="brand-accent">notebook</span></span></a><nav aria-label="Main navigation"><a href="/archives/">archive</a><a href="/categories/">categories</a><a href="/links/">links</a><a href="/about/">about</a><a href="/atom.xml">rss</a></nav></header>
 <main id="content"><article>
-  <header class="article-header">
-    <a class="back" href="/">← All posts</a>
+  <header class="article-header post-header">
     <div class="meta">
-      <time datetime="2026-09-05">2026-09-05</time>
-       / <a href="/categories/Research/">Research</a> / <a href="/categories/Research/Lessons/">Lessons</a>
+      
+        <span class="category-path">
+        
+        <a href="/categories/Technical/">Technical</a>
+        
+         / 
+        <a href="/categories/Technical/Research/">Research</a>
+        </span>
+      
+      <time datetime="2026-09-05">05 Sep 2026</time>
     </div>
     <h1>The RCE Every Scanner Said Wasn&#39;t There</h1>
   </header>
@@ -44,15 +56,33 @@
 
   
   
-    <details class="toc">
-      <summary>Contents</summary>
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#How-the-scanner-missed-it"><span class="toc-text">How the scanner missed it</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-The-application-was-not-where-the-template-expected-it-to-be"><span class="toc-text">1. The application was not where the template expected it to be</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Custom-middleware-changed-the-result"><span class="toc-text">2. Custom middleware changed the result</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Production-and-staging-behaved-differently"><span class="toc-text">3. Production and staging behaved differently</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#How-we-found-it"><span class="toc-text">How we found it</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-lesson"><span class="toc-text">The lesson</span></a></li></ol>
-    </details>
+    <aside class="toc-position" aria-label="Article contents">
+      <details class="article-toc">
+        <summary>On this page</summary>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#At-a-glance"><span class="toc-text">At a glance</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#How-the-scanner-missed-it"><span class="toc-text">How the scanner missed it</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-The-application-was-not-where-the-template-expected-it-to-be"><span class="toc-text">1. The application was not where the template expected it to be</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Custom-middleware-changed-the-result"><span class="toc-text">2. Custom middleware changed the result</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Production-and-staging-behaved-differently"><span class="toc-text">3. Production and staging behaved differently</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#How-we-found-it"><span class="toc-text">How we found it</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-lesson"><span class="toc-text">The lesson</span></a></li></ol>
+      </details>
+    </aside>
   
 
   <div class="article-content"><p>No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner report said everything was fine. It was not.</p>
 <p>The gateway was still exposed to CVE-2022-22947, an unauthenticated remote command execution issue. In this environment, the affected service process was running as root. One harmless identity check was enough to prove impact. Then we removed the test changes and made sure the route table was back to its original state.</p>
 <p>This is not a how-to for exploiting someone else’s server. I am leaving out the requests, payloads, and client details on purpose. What matters is how the issue was missed in the first place.</p>
+<h2 id="At-a-glance"><a href="#At-a-glance" class="headerlink" title="At a glance"></a>At a glance</h2><table>
+<thead>
+<tr>
+<th>Scanner report</th>
+<th>Manual review</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No finding was reported.</td>
+<td>The vulnerability was confirmed during the authorized assessment.</td>
+</tr>
+<tr>
+<td>The result reflected what the scanner could see.</td>
+<td>Differences between the test environments helped explain why the results diverged.</td>
+</tr>
+</tbody></table>
 <h2 id="How-the-scanner-missed-it"><a href="#How-the-scanner-missed-it" class="headerlink" title="How the scanner missed it"></a>How the scanner missed it</h2><p>There were three reasons, and none of them were especially exotic. They were just the kind of deployment details a generic template cannot reliably predict.</p>
 <h3 id="1-The-application-was-not-where-the-template-expected-it-to-be"><a href="#1-The-application-was-not-where-the-template-expected-it-to-be" class="headerlink" title="1. The application was not where the template expected it to be"></a>1. The application was not where the template expected it to be</h3><p>The template expected management endpoints at the web root. This gateway sat behind a reverse proxy that rewrote part of the path, so the template never reached the component it was trying to test. Its requests landed on the application’s fallback page instead.</p>
 <p>From the scanner’s point of view, that looked clean. In reality, it had failed before the real test even began.</p>
@@ -73,7 +103,20 @@
   
     <div class="tags" aria-label="Tags"><a href="/tags/nuclei/">#nuclei</a> <a href="/tags/scanner/">#scanner</a> <a href="/tags/CVE-2022-22947/">#CVE-2022-22947</a> <a href="/tags/Spring-Cloud-Gateway/">#Spring Cloud Gateway</a> <a href="/tags/redteam/">#redteam</a> </div>
   
-  <nav class="article-end" aria-label="Article navigation"><a href="/">← All posts</a><a href="/archives/">Browse archive →</a></nav>
+  
+    <nav class="related-posts" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related reading</h2>
+      <ul>
+        
+          <li>
+            <a href="/2026/06/27/Frappe-LMS-Path-Traversal-CVE-2026-54343/">My First CVE: A Path Traversal in Frappe LMS</a>
+            <p>A different case where reading the application directly helped explain the finding.</p>
+          </li>
+        
+      </ul>
+    </nav>
+  
+  <nav class="article-end" aria-label="Article navigation"><a href="#top">↑ Back to top</a><a href="/archives/">Browse archive →</a></nav>
 </article>
 </main>
 <footer class="site-footer"><a target="_blank" rel="noopener" href="https://aizzat.my">aizzat.my</a><a target="_blank" rel="noopener" href="https://github.com/tamagorengs">github</a><a href="/atom.xml">rss</a></footer>

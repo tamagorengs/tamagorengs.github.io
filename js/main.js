@@ -1,7 +1,50 @@
+const contents = document.querySelector('details.article-toc');
+if (contents) {
+  const desktop = window.matchMedia('(min-width: 761px)');
+  const sidebar = window.matchMedia('(min-width: 78rem)');
+  const sections = Array.from(contents.querySelectorAll('.toc-link'), link => ({
+    link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+  })).filter(section => section.heading);
+  let current;
+  function highlightSection() {
+    if (!sidebar.matches || !contents.open || !sections.length) return;
+    let next = sections[0].link;
+    for (const { link, heading } of sections) {
+      if (heading.getBoundingClientRect().top > 64) break;
+      next = link;
+    }
+    if (current === next) return;
+    current?.removeAttribute('aria-current');
+    current = next;
+    current.setAttribute('aria-current', 'location');
+    const panel = contents.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    if (item.top < panel.top || item.bottom > panel.bottom) {
+      contents.scrollTop += item.top - panel.top - panel.height / 3;
+    }
+  }
+  function setLayout() {
+    contents.open = desktop.matches;
+    highlightSection();
+  }
+  setLayout();
+  desktop.addEventListener('change', setLayout);
+  sidebar.addEventListener('change', setLayout);
+  contents.addEventListener('toggle', highlightSection);
+  window.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('load', highlightSection);
+}
+
 document.querySelectorAll('figure.highlight').forEach((figure) => {
   const code = figure.querySelector('.code pre');
   if (!code) return;
 
+  addCodeToolbar(figure, code);
+  figure.tabIndex = 0;
+  figure.setAttribute('aria-label', `Code block, scroll horizontally if needed`);
+});
+
+function addCodeToolbar(figure, code, viewer) {
   const language = Array.from(figure.classList).find((name) => name !== 'highlight') || 'text';
   const toolbar = document.createElement('div');
   toolbar.className = 'code-toolbar';
@@ -35,11 +78,33 @@ document.querySelectorAll('figure.highlight').forEach((figure) => {
     }, 2000);
   });
 
-  toolbar.append(label, button, status);
+  const expand = document.createElement('button');
+  expand.type = 'button';
+  expand.className = 'expand-code';
+  expand.textContent = viewer ? 'Close' : 'Expand';
+  if (!viewer) expand.setAttribute('aria-haspopup', 'dialog');
+  expand.addEventListener('click', () => {
+    if (viewer) {
+      viewer.close();
+      return;
+    }
+    const dialog = document.createElement('dialog');
+    dialog.className = 'code-viewer';
+    dialog.setAttribute('aria-label', 'Expanded code');
+    const large = document.createElement('figure');
+    large.className = figure.className;
+    const table = figure.querySelector('table').cloneNode(true);
+    table.tabIndex = 0;
+    large.append(table);
+    addCodeToolbar(large, large.querySelector('.code pre'), dialog);
+    dialog.append(large);
+    document.body.append(dialog);
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    dialog.showModal();
+  });
+  toolbar.append(label, expand, button, status);
   figure.prepend(toolbar);
-  figure.tabIndex = 0;
-  figure.setAttribute('aria-label', `${language} code block, scroll horizontally if needed`);
-});
+}
 
 const imageLinks = [];
 document.querySelectorAll('.article-content img, .post-cover img').forEach((image) => {
@@ -68,8 +133,23 @@ if (imageLinks.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogE
   close.type = 'button';
   close.textContent = 'Close';
   const enlarged = document.createElement('img');
-  controls.append(original, close);
-  dialog.append(controls, enlarged);
+  const zoom = document.createElement('button');
+  zoom.type = 'button';
+  const viewport = document.createElement('div');
+  viewport.className = 'image-viewport';
+  viewport.tabIndex = 0;
+  viewport.append(enlarged);
+  function setZoom(active) {
+    const width = Math.max(enlarged.naturalWidth, enlarged.clientWidth * 2);
+    enlarged.style.width = active ? width + 'px' : '';
+    viewport.classList.toggle('zoomed', active);
+    zoom.textContent = active ? 'Fit' : 'Zoom in';
+    viewport.scrollTo(0, 0);
+  }
+  zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('zoomed')));
+  enlarged.addEventListener('click', () => zoom.click());
+  controls.append(original, zoom, close);
+  dialog.append(controls, viewport);
   document.body.append(dialog);
 
   let previousFocus;
@@ -86,6 +166,7 @@ if (imageLinks.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogE
       enlarged.alt = image.alt;
       original.href = link.href;
       dialog.showModal();
+      setZoom(false);
       close.focus();
     });
   });

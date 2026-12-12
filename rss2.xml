@@ -5,7 +5,7 @@
     <link>https://blog.tamago.wtf/</link>
     <language>en</language>
     <copyright>All rights reserved 2026, tamagorengs</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 04:49:53 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 14:04:00 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <image>
       <url>https://blog.tamago.wtf/icon.png</url>
@@ -20,8 +20,8 @@
         <![CDATA[<p>No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/Research/">Research</category>
-      <category domain="https://blog.tamago.wtf/categories/Research/Lessons/">Lessons</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/">Technical</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/Research/">Research</category>
       <category domain="https://blog.tamago.wtf/tags/nuclei/">nuclei</category>
       <category domain="https://blog.tamago.wtf/tags/scanner/">scanner</category>
       <category domain="https://blog.tamago.wtf/tags/CVE-2022-22947/">CVE-2022-22947</category>
@@ -36,8 +36,8 @@
         <![CDATA[<p>I finally landed my first CVE. No fancy memory-corruption 0-day, no clever exploit chain. Just a plain old path traversal in Frappe LMS]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/Research/">Research</category>
-      <category domain="https://blog.tamago.wtf/categories/Research/CVE/">CVE</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/">Technical</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/Research/">Research</category>
       <category domain="https://blog.tamago.wtf/tags/CVE/">CVE</category>
       <category domain="https://blog.tamago.wtf/tags/Path-Traversal/">Path Traversal</category>
       <category domain="https://blog.tamago.wtf/tags/Frappe/">Frappe</category>
@@ -53,9 +53,8 @@
 <li><strong>Burnout is a goal you chose.</strong> You]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/mindset/">mindset</category>
-      <category domain="https://blog.tamago.wtf/categories/mindset/philosophy/">philosophy</category>
-      <category domain="https://blog.tamago.wtf/categories/mindset/philosophy/shitpost-with-substance/">shitpost-with-substance</category>
+      <category domain="https://blog.tamago.wtf/categories/Personal/">Personal</category>
+      <category domain="https://blog.tamago.wtf/categories/Personal/Thoughts/">Thoughts</category>
       <category domain="https://blog.tamago.wtf/tags/redteam/">redteam</category>
       <category domain="https://blog.tamago.wtf/tags/pentest/">pentest</category>
       <category domain="https://blog.tamago.wtf/tags/adler/">adler</category>
@@ -70,7 +69,8 @@
         <![CDATA[<p><strong>I once spent 20 minutes on a red team engagement searching for a Mimikatz command I had definitely written down]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/General/">General</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/">Technical</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/Notes/">Notes</category>
       <category domain="https://blog.tamago.wtf/tags/Career/">Career</category>
       <category domain="https://blog.tamago.wtf/tags/Productivity/">Productivity</category>
       <category domain="https://blog.tamago.wtf/tags/Notes/">Notes</category>
@@ -84,8 +84,8 @@
 <p>Easy Linux box to open the season —]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/Writeups/">Writeups</category>
-      <category domain="https://blog.tamago.wtf/categories/Writeups/HackTheBox/">HackTheBox</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/">Technical</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/Writeups/">Writeups</category>
       <category domain="https://blog.tamago.wtf/tags/HTB/">HTB</category>
       <category domain="https://blog.tamago.wtf/tags/Linux/">Linux</category>
       <category domain="https://blog.tamago.wtf/tags/LFI/">LFI</category>
@@ -99,8 +99,8 @@
         <![CDATA[<p>If you’re into wireless pentesting or ethical hacking, the Alfa AWUS036ACH is a go-to Wi-Fi adapter. It consistently ranks in the top 5]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/Guides/">Guides</category>
-      <category domain="https://blog.tamago.wtf/categories/Guides/Setup/">Setup</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/">Technical</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/Guides/">Guides</category>
       <category domain="https://blog.tamago.wtf/tags/Wireless/">Wireless</category>
       <category domain="https://blog.tamago.wtf/tags/Kali-Linux/">Kali Linux</category>
       <category domain="https://blog.tamago.wtf/tags/Hardware/">Hardware</category>
@@ -114,8 +114,8 @@
         <![CDATA[<p>Flutter apps are notoriously difficult to intercept—they ignore system proxies and use BoringSSL with custom certificate pinning. This]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/Guides/">Guides</category>
-      <category domain="https://blog.tamago.wtf/categories/Guides/Mobile-Security/">Mobile Security</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/">Technical</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/Guides/">Guides</category>
       <category domain="https://blog.tamago.wtf/tags/Mobile/">Mobile</category>
       <category domain="https://blog.tamago.wtf/tags/iOS/">iOS</category>
       <category domain="https://blog.tamago.wtf/tags/Android/">Android</category>
@@ -131,8 +131,8 @@
         <![CDATA[<p>Blue is a straightforward Windows box on HackTheBox, rated easy, that demonstrates the dangers of unpatched systems. We start with an]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/Writeups/">Writeups</category>
-      <category domain="https://blog.tamago.wtf/categories/Writeups/HackTheBox/">HackTheBox</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/">Technical</category>
+      <category domain="https://blog.tamago.wtf/categories/Technical/Writeups/">Writeups</category>
       <category domain="https://blog.tamago.wtf/tags/HTB/">HTB</category>
       <category domain="https://blog.tamago.wtf/tags/Windows/">Windows</category>
       <category domain="https://blog.tamago.wtf/tags/EternalBlue/">EternalBlue</category>
@@ -147,7 +147,8 @@
 <p>Hi, I’m]]>
       </description>
       <author>tamagorengs</author>
-      <category domain="https://blog.tamago.wtf/categories/General/">General</category>
+      <category domain="https://blog.tamago.wtf/categories/Personal/">Personal</category>
+      <category domain="https://blog.tamago.wtf/categories/Personal/Thoughts/">Thoughts</category>
       <category domain="https://blog.tamago.wtf/tags/Introduction/">Introduction</category>
       <category domain="https://blog.tamago.wtf/tags/Career/">Career</category>
       <pubDate>Wed, 04 Feb 2026 12:09:40 GMT</pubDate>
@@ -160,6 +161,8 @@
 <p>I’m currently working on some HackTheBox writeups that will be published as soon as the machines]]>
       </description>
       <author>tamagorengs</author>
+      <category domain="https://blog.tamago.wtf/categories/Personal/">Personal</category>
+      <category domain="https://blog.tamago.wtf/categories/Personal/Thoughts/">Thoughts</category>
       <category domain="https://blog.tamago.wtf/tags/Announcement/">Announcement</category>
       <pubDate>Wed, 04 Feb 2026 12:00:00 GMT</pubDate>
     </item>

@@ -10,13 +10,13 @@
   <link href="https://blog.tamago.wtf/atom.xml" rel="self"/>
   <rights>All rights reserved 2026, tamagorengs</rights>
   <title>tamago</title>
-  <updated>2026-12-07T04:49:53.375Z</updated>
+  <updated>2026-12-12T14:04:00.000Z</updated>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="Research" scheme="https://blog.tamago.wtf/categories/Research/"/>
-    <category term="Lessons" scheme="https://blog.tamago.wtf/categories/Research/Lessons/"/>
+    <category term="Technical" scheme="https://blog.tamago.wtf/categories/Technical/"/>
+    <category term="Research" scheme="https://blog.tamago.wtf/categories/Technical/Research/"/>
     <category term="nuclei" scheme="https://blog.tamago.wtf/tags/nuclei/"/>
     <category term="scanner" scheme="https://blog.tamago.wtf/tags/scanner/"/>
     <category term="CVE-2022-22947" scheme="https://blog.tamago.wtf/tags/CVE-2022-22947/"/>
@@ -29,14 +29,14 @@
       <![CDATA[<p>No fancy 0-day story here. This came from a recent authorized engagement involving an enterprise Spring Cloud Gateway. The scanner]]>
     </summary>
     <title>The RCE Every Scanner Said Wasn't There</title>
-    <updated>2026-12-07T04:49:53.375Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="Research" scheme="https://blog.tamago.wtf/categories/Research/"/>
-    <category term="CVE" scheme="https://blog.tamago.wtf/categories/Research/CVE/"/>
+    <category term="Technical" scheme="https://blog.tamago.wtf/categories/Technical/"/>
+    <category term="Research" scheme="https://blog.tamago.wtf/categories/Technical/Research/"/>
     <category term="CVE" scheme="https://blog.tamago.wtf/tags/CVE/"/>
     <category term="Path Traversal" scheme="https://blog.tamago.wtf/tags/Path-Traversal/"/>
     <category term="Frappe" scheme="https://blog.tamago.wtf/tags/Frappe/"/>
@@ -49,15 +49,14 @@
       <![CDATA[<p>I finally landed my first CVE. No fancy memory-corruption 0-day, no clever exploit chain. Just a plain old path traversal in Frappe LMS]]>
     </summary>
     <title>My First CVE: A Path Traversal in Frappe LMS (CVE-2026-54343)</title>
-    <updated>2026-12-07T04:49:53.372Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="mindset" scheme="https://blog.tamago.wtf/categories/mindset/"/>
-    <category term="philosophy" scheme="https://blog.tamago.wtf/categories/mindset/philosophy/"/>
-    <category term="shitpost-with-substance" scheme="https://blog.tamago.wtf/categories/mindset/philosophy/shitpost-with-substance/"/>
+    <category term="Personal" scheme="https://blog.tamago.wtf/categories/Personal/"/>
+    <category term="Thoughts" scheme="https://blog.tamago.wtf/categories/Personal/Thoughts/"/>
     <category term="redteam" scheme="https://blog.tamago.wtf/tags/redteam/"/>
     <category term="pentest" scheme="https://blog.tamago.wtf/tags/pentest/"/>
     <category term="adler" scheme="https://blog.tamago.wtf/tags/adler/"/>
@@ -71,13 +70,14 @@
 <li><strong>Burnout is a goal you chose.</strong> You]]>
     </summary>
     <title>What The Courage to Be Disliked Taught Me About Pentesting</title>
-    <updated>2026-12-07T04:49:53.375Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="General" scheme="https://blog.tamago.wtf/categories/General/"/>
+    <category term="Technical" scheme="https://blog.tamago.wtf/categories/Technical/"/>
+    <category term="Notes" scheme="https://blog.tamago.wtf/categories/Technical/Notes/"/>
     <category term="Career" scheme="https://blog.tamago.wtf/tags/Career/"/>
     <category term="Productivity" scheme="https://blog.tamago.wtf/tags/Productivity/"/>
     <category term="Notes" scheme="https://blog.tamago.wtf/tags/Notes/"/>
@@ -88,14 +88,14 @@
       <![CDATA[<p><strong>I once spent 20 minutes on a red team engagement searching for a Mimikatz command I had definitely written down]]>
     </summary>
     <title>Obsidian for Hackers: How I Organize My Security Brain</title>
-    <updated>2026-12-07T04:49:53.374Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="Writeups" scheme="https://blog.tamago.wtf/categories/Writeups/"/>
-    <category term="HackTheBox" scheme="https://blog.tamago.wtf/categories/Writeups/HackTheBox/"/>
+    <category term="Technical" scheme="https://blog.tamago.wtf/categories/Technical/"/>
+    <category term="Writeups" scheme="https://blog.tamago.wtf/categories/Technical/Writeups/"/>
     <category term="HTB" scheme="https://blog.tamago.wtf/tags/HTB/"/>
     <category term="Linux" scheme="https://blog.tamago.wtf/tags/Linux/"/>
     <category term="LFI" scheme="https://blog.tamago.wtf/tags/LFI/"/>
@@ -108,14 +108,14 @@
 <p>Easy Linux box to open the season —]]>
     </summary>
     <title>HTB - Facts Writeup</title>
-    <updated>2026-12-07T04:49:53.374Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="Guides" scheme="https://blog.tamago.wtf/categories/Guides/"/>
-    <category term="Setup" scheme="https://blog.tamago.wtf/categories/Guides/Setup/"/>
+    <category term="Technical" scheme="https://blog.tamago.wtf/categories/Technical/"/>
+    <category term="Guides" scheme="https://blog.tamago.wtf/categories/Technical/Guides/"/>
     <category term="Wireless" scheme="https://blog.tamago.wtf/tags/Wireless/"/>
     <category term="Kali Linux" scheme="https://blog.tamago.wtf/tags/Kali-Linux/"/>
     <category term="Hardware" scheme="https://blog.tamago.wtf/tags/Hardware/"/>
@@ -127,14 +127,14 @@
       <![CDATA[<p>If you’re into wireless pentesting or ethical hacking, the Alfa AWUS036ACH is a go-to Wi-Fi adapter. It consistently ranks in the top 5]]>
     </summary>
     <title>Setup Alfa AWUS036ACH Wi-Fi Adapter on Kali Linux</title>
-    <updated>2026-12-07T04:49:53.374Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="Guides" scheme="https://blog.tamago.wtf/categories/Guides/"/>
-    <category term="Mobile Security" scheme="https://blog.tamago.wtf/categories/Guides/Mobile-Security/"/>
+    <category term="Technical" scheme="https://blog.tamago.wtf/categories/Technical/"/>
+    <category term="Guides" scheme="https://blog.tamago.wtf/categories/Technical/Guides/"/>
     <category term="Mobile" scheme="https://blog.tamago.wtf/tags/Mobile/"/>
     <category term="iOS" scheme="https://blog.tamago.wtf/tags/iOS/"/>
     <category term="Android" scheme="https://blog.tamago.wtf/tags/Android/"/>
@@ -148,14 +148,14 @@
       <![CDATA[<p>Flutter apps are notoriously difficult to intercept—they ignore system proxies and use BoringSSL with custom certificate pinning. This]]>
     </summary>
     <title>Intercepting Flutter Traffic on Mobile Applications</title>
-    <updated>2026-12-07T04:49:53.374Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="Writeups" scheme="https://blog.tamago.wtf/categories/Writeups/"/>
-    <category term="HackTheBox" scheme="https://blog.tamago.wtf/categories/Writeups/HackTheBox/"/>
+    <category term="Technical" scheme="https://blog.tamago.wtf/categories/Technical/"/>
+    <category term="Writeups" scheme="https://blog.tamago.wtf/categories/Technical/Writeups/"/>
     <category term="HTB" scheme="https://blog.tamago.wtf/tags/HTB/"/>
     <category term="Windows" scheme="https://blog.tamago.wtf/tags/Windows/"/>
     <category term="EternalBlue" scheme="https://blog.tamago.wtf/tags/EternalBlue/"/>
@@ -166,13 +166,14 @@
       <![CDATA[<p>Blue is a straightforward Windows box on HackTheBox, rated easy, that demonstrates the dangers of unpatched systems. We start with an]]>
     </summary>
     <title>HTB Blue Writeup</title>
-    <updated>2026-12-07T04:49:53.372Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
-    <category term="General" scheme="https://blog.tamago.wtf/categories/General/"/>
+    <category term="Personal" scheme="https://blog.tamago.wtf/categories/Personal/"/>
+    <category term="Thoughts" scheme="https://blog.tamago.wtf/categories/Personal/Thoughts/"/>
     <category term="Introduction" scheme="https://blog.tamago.wtf/tags/Introduction/"/>
     <category term="Career" scheme="https://blog.tamago.wtf/tags/Career/"/>
     <id>https://blog.tamago.wtf/2026/02/04/Hello-World-Why-Tamago-Security/</id>
@@ -184,12 +185,14 @@
 <p>Hi, I’m]]>
     </summary>
     <title>Hello World: Why Tamago Security?</title>
-    <updated>2026-12-07T04:49:53.374Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
   <entry>
     <author>
       <name>tamagorengs</name>
     </author>
+    <category term="Personal" scheme="https://blog.tamago.wtf/categories/Personal/"/>
+    <category term="Thoughts" scheme="https://blog.tamago.wtf/categories/Personal/Thoughts/"/>
     <category term="Announcement" scheme="https://blog.tamago.wtf/tags/Announcement/"/>
     <id>https://blog.tamago.wtf/2026/02/04/Welcome/</id>
     <link href="https://blog.tamago.wtf/2026/02/04/Welcome/"/>
@@ -199,6 +202,6 @@
 <p>I’m currently working on some HackTheBox writeups that will be published as soon as the machines]]>
     </summary>
     <title>Welcome to Tamago Security</title>
-    <updated>2026-12-07T04:49:53.375Z</updated>
+    <updated>2026-12-12T14:04:00.000Z</updated>
   </entry>
 </feed>
